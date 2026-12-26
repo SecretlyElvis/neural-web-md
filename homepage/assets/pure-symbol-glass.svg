@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 199 199" role="img" aria-labelledby="title desc">
+  <title id="title">纯</title>
+  <desc id="desc">A dark extruded glass rendering of the NeuralEssence symbol.</desc>
+  <defs>
+    <filter id="depth" x="-30%" y="-30%" width="170%" height="170%">
+      <feColorMatrix type="matrix"
+        values="0 0 0 0 .015  0 0 0 0 .12  0 0 0 0 .17  0 0 0 .88 0"
+        result="dark-glass" />
+      <feGaussianBlur stdDeviation=".25" />
+    </filter>
+
+    <filter id="glass-face" x="-30%" y="-30%" width="170%" height="170%"
+            color-interpolation-filters="sRGB">
+      <!-- Convert the original yellow/black artwork into a translucent cyan face. -->
+      <feColorMatrix in="SourceGraphic" type="matrix"
+        values="0 0 0 0 .08  0 0 0 0 .78  0 0 0 0 .95  0 0 0 .58 0"
+        result="cyan-face" />
+      <feGaussianBlur in="SourceAlpha" stdDeviation=".55" result="edge-soft" />
+      <feSpecularLighting in="edge-soft" surfaceScale="5" specularConstant="1.2"
+        specularExponent="30" lighting-color="#eaffff" result="bevel-light">
+        <feDistantLight azimuth="-42" elevation="58" />
+      </feSpecularLighting>
+      <feComposite in="bevel-light" in2="SourceAlpha" operator="in" result="bevel" />
+      <feBlend in="cyan-face" in2="bevel" mode="screen" result="lit-face" />
+      <feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="#5ff8ff" flood-opacity=".65" />
+    </filter>
+  </defs>
+
+  <!-- Repeated offset faces make the extrusion visible without WebGL. -->
+  <g opacity=".9">
+    <use xlink:href="pure-symbol.svg#Selection" transform="translate(6 7)" filter="url(#depth)" />
+    <use xlink:href="pure-symbol.svg#Selection" transform="translate(5 6)" filter="url(#depth)" />
+    <use xlink:href="pure-symbol.svg#Selection" transform="translate(4 5)" filter="url(#depth)" />
+    <use xlink:href="pure-symbol.svg#Selection" transform="translate(3 4)" filter="url(#depth)" />
+    <use xlink:href="pure-symbol.svg#Selection" transform="translate(2 3)" filter="url(#depth)" />
+  </g>
+
+  <!-- The front face is deliberately bright and translucent. -->
+  <use xlink:href="pure-symbol.svg#Selection" filter="url(#glass-face)" />
+</svg>

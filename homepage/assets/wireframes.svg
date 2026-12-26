@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="none">
+  <g fill="#020b12" stroke="#36d9e5" stroke-width="2" stroke-linejoin="round">
+    <!-- Left cube: three visible faces, with a darker side plane. -->
+    <path d="M230 250 L320 215 L320 315 L230 350 Z" fill="#061923" />
+    <path d="M230 250 L270 180 L360 145 L320 215 Z" fill="#0a2530" />
+    <path d="M320 215 L360 145 L360 245 L320 315 Z" fill="#031017" />
+    <path d="M230 250 L270 180 L360 145 L360 245 L320 315 L230 350 Z" fill="none" opacity=".75" />
+
+    <!-- Upper-right cube, rotated in perspective. -->
+    <path d="M1180 185 L1285 205 L1285 310 L1180 285 Z" fill="#051a25" />
+    <path d="M1180 185 L1250 130 L1355 150 L1285 205 Z" fill="#0a2631" />
+    <path d="M1285 205 L1355 150 L1355 255 L1285 310 Z" fill="#031017" />
+    <path d="M1180 185 L1250 130 L1355 150 L1355 255 L1285 310 L1180 285 Z" fill="none" opacity=".75" />
+
+    <!-- Lower-right cube, deliberately larger and darker. -->
+    <path d="M1295 655 L1435 605 L1460 730 L1320 790 Z" fill="#061923" />
+    <path d="M1295 655 L1375 575 L1515 535 L1435 605 Z" fill="#0a2530" />
+    <path d="M1435 605 L1515 535 L1540 660 L1460 730 Z" fill="#031017" />
+    <path d="M1295 655 L1375 575 L1515 535 L1540 660 L1460 730 L1320 790 Z" fill="none" opacity=".75" />
+
+    <!-- Pyramid moved below the action buttons, with its top edge peeking behind them. -->
+    <path d="M510 565 L400 730 L575 750 Z" fill="#09242f" />
+    <path d="M510 565 L575 750 L710 685 Z" fill="#04131d" />
+    <path d="M510 565 L710 685 L400 730 Z" fill="#0b2c37" opacity=".8" />
+    <path d="M400 730 L575 750 L710 685" fill="none" opacity=".8" />
+    <path d="M510 565 L400 730 L575 750 L710 685 Z" fill="none" stroke="#63f7ff" stroke-width="3" />
+  </g>
+</svg>
