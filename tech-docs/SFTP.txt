@@ -1,0 +1,20 @@
+Hosting Default URL:
+10e0609.wcomhost.com
+206.188.192.202
+FTP:
+
+On Ubuntu:
+sftp neural_ftp@206.188.192.202
+
+U: neural_ftp
+
+P: Capital walnuts are equal
+
+
+Uploading recursively (e.g. for the gallery/ directory):
+
+put -r local-directory remote-directory
+
+sftp> cd /htdocs/gallery
+sftp> lcd /Users/auldd/Documents/Codex/Website-Refresh/publish/gallery
+sftp> put -r *
