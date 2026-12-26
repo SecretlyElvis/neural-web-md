@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The NeuralEssence Gallery is being prepared.">
+  <title>NeuralEssence Gallery | Coming Soon</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --cyan: #5ff8ff;
+      --blue: #37a9ff;
+      --muted: #8caab7;
+      --ink: #061018;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+
+    body {
+      display: grid;
+      min-height: 100vh;
+      margin: 0;
+      place-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(0, 148, 210, .22), transparent 25rem),
+        linear-gradient(145deg, #02070d, #07131d 50%, #02070d);
+      color: #eefcff;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body::before {
+      position: fixed;
+      inset: 48% -10% -35%;
+      z-index: -1;
+      transform: perspective(430px) rotateX(61deg) scale(1.35);
+      transform-origin: center top;
+      background-image:
+        linear-gradient(rgba(62, 190, 232, .2) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(62, 190, 232, .2) 1px, transparent 1px);
+      background-size: 68px 68px;
+      mask-image: linear-gradient(to bottom, transparent, black 20%, transparent 85%);
+      content: "";
+    }
+
+    .panel {
+      width: min(46rem, calc(100% - 2rem));
+      padding: 4.5rem 2rem;
+      border: 1px solid rgba(95, 248, 255, .38);
+      background: rgba(3, 18, 29, .78);
+      box-shadow: 0 0 40px rgba(55, 169, 255, .16), inset 0 0 50px rgba(95, 248, 255, .04);
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 1.3rem;
+      color: var(--cyan);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      font-weight: 300;
+      letter-spacing: -.06em;
+      line-height: .95;
+    }
+
+    h1 span {
+      color: var(--cyan);
+      text-shadow: 0 0 22px rgba(95, 248, 255, .4);
+    }
+
+    p {
+      max-width: 31rem;
+      margin: 2rem auto 0;
+      color: #c4d9e2;
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 2.4rem;
+      padding: 1rem 1.35rem;
+      color: var(--ink);
+      background: var(--cyan);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .17em;
+      text-decoration: none;
+      text-transform: uppercase;
+      box-shadow: 0 0 25px rgba(95, 248, 255, .28);
+    }
+
+    a:hover, a:focus-visible { background: white; box-shadow: 0 0 32px rgba(95, 248, 255, .62); }
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <p class="eyebrow">NeuralEssence Gallery</p>
+    <h1>Coming <span>soon.</span></h1>
+    <p>
+      The project gallery is being assembled. Architecture notes, technical
+      studies and practical solutions will appear here shortly.
+    </p>
+    <a href="/">Return home</a>
+  </main>
+</body>
+</html>
