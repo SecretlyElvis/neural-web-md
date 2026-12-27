@@ -30,12 +30,20 @@ For the workflow:
 ```bash
 cd gallery
 mkdocs serve
+
+-or-
+
+zensical serve
 ```
 
 Then, when ready to publish:
 
 ```bash
 mkdocs build --clean
+
+-or-
+
+zensical build
 ```
 
 The generated site will be placed in:
