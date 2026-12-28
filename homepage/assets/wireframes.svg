@@ -1,29 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="none">
-  <g fill="#020b12" stroke="#36d9e5" stroke-width="2" stroke-linejoin="round">
-    <!-- Left cube: three visible faces, with a darker side plane. -->
-    <path d="M230 250 L320 215 L320 315 L230 350 Z" fill="#061923" />
-    <path d="M230 250 L270 180 L360 145 L320 215 Z" fill="#0a2530" />
-    <path d="M320 215 L360 145 L360 245 L320 315 Z" fill="#031017" />
-    <path d="M230 250 L270 180 L360 145 L360 245 L320 315 L230 350 Z" fill="none" opacity=".75" />
-
-    <!-- Upper-right cube, rotated in perspective. -->
-    <path d="M1180 185 L1285 205 L1285 310 L1180 285 Z" fill="#051a25" />
-    <path d="M1180 185 L1250 130 L1355 150 L1285 205 Z" fill="#0a2631" />
-    <path d="M1285 205 L1355 150 L1355 255 L1285 310 Z" fill="#031017" />
-    <path d="M1180 185 L1250 130 L1355 150 L1355 255 L1285 310 L1180 285 Z" fill="none" opacity=".75" />
-
-    <!-- Lower-right cube, deliberately larger and darker. -->
-    <path d="M1295 655 L1435 605 L1460 730 L1320 790 Z" fill="#061923" />
-    <path d="M1295 655 L1375 575 L1515 535 L1435 605 Z" fill="#0a2530" />
-    <path d="M1435 605 L1515 535 L1540 660 L1460 730 Z" fill="#031017" />
-    <path d="M1295 655 L1375 575 L1515 535 L1540 660 L1460 730 L1320 790 Z" fill="none" opacity=".75" />
-
-    <!-- Pyramid moved below the action buttons, with its top edge peeking behind them. -->
-    <path d="M510 565 L400 730 L575 750 Z" fill="#09242f" />
-    <path d="M510 565 L575 750 L710 685 Z" fill="#04131d" />
-    <path d="M510 565 L710 685 L400 730 Z" fill="#0b2c37" opacity=".8" />
-    <path d="M400 730 L575 750 L710 685" fill="none" opacity=".8" />
-    <path d="M510 565 L400 730 L575 750 L710 685 Z" fill="none" stroke="#63f7ff" stroke-width="3" />
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <!-- Nested viewports retain each solid’s proportions at any browser aspect ratio. -->
+  <!-- Isometric cube: three congruent rhombi, equal projected edge lengths -->
+  <svg x="12.7083%" y="17.4974%" width="11.4585%" height="20.0053%" viewBox="-9.859 3.976 183.336 180.047" preserveAspectRatio="xMidYMid meet">
+    <g transform="rotate(-17 81.8085 94.0000)" stroke="#36d9e5" stroke-width="2" stroke-linejoin="round">
+      <path d="M81.808 3.000 L160.617 48.500 L81.808 94.000 L3.000 48.500 Z" fill="#0a2530" />
+      <path d="M3.000 48.500 L81.808 94.000 L81.808 185.000 L3.000 139.500 Z" fill="#061923" />
+      <path d="M81.808 94.000 L160.617 48.500 L160.617 139.500 L81.808 185.000 Z" fill="#031017" />
+    </g>
+  </svg>
+  <!-- D10: pentagonal trapezohedron, 10 kite faces in orthographic projection -->
+  <svg x="74.5388%" y="15.6564%" width="9.3598%" height="17.5760%" viewBox="14.932 10.908 149.757 158.184" preserveAspectRatio="xMidYMid meet">
+    <g transform="rotate(29 89.8105 90.0000)" stroke="#36d9e5" stroke-width="2" stroke-linejoin="round">
+      <path d="M89.811 3.000 L161.824 94.204 L176.621 98.349 L158.260 66.075 Z" fill="#0a2530" />
+      <path d="M89.811 177.000 L119.520 121.684 L161.824 94.204 L176.621 98.349 Z" fill="#031017" />
+      <path d="M89.811 3.000 L3.000 81.651 L21.361 113.925 L65.868 103.830 Z" fill="#0a2530" />
+      <path d="M89.811 177.000 L21.361 113.925 L65.868 103.830 L119.520 121.684 Z" fill="#031017" />
+      <path d="M89.811 3.000 L65.868 103.830 L119.520 121.684 L161.824 94.204 Z" fill="#061923" />
+    </g>
+  </svg>
+  <!-- Isometric cube: three congruent rhombi, equal projected edge lengths -->
+  <svg x="80.7317%" y="60.5032%" width="15.7241%" height="26.2157%" viewBox="-15.406 9.029 251.586 235.942" preserveAspectRatio="xMidYMid meet">
+    <g transform="rotate(22 110.3870 127.0000)" stroke="#36d9e5" stroke-width="2" stroke-linejoin="round">
+      <path d="M110.387 3.000 L217.774 65.000 L110.387 127.000 L3.000 65.000 Z" fill="#0a2530" />
+      <path d="M3.000 65.000 L110.387 127.000 L110.387 251.000 L3.000 189.000 Z" fill="#061923" />
+      <path d="M110.387 127.000 L217.774 65.000 L217.774 189.000 L110.387 251.000 Z" fill="#031017" />
+    </g>
+  </svg>
+  <!-- Isometric square pyramid: equal base and slant edges in three dimensions -->
+  <svg x="25.1875%" y="61.1843%" width="19.0000%" height="23.7426%" viewBox="0 0 304.000 213.683" preserveAspectRatio="xMidYMid meet">
+    <g stroke="#36d9e5" stroke-width="2" stroke-linejoin="round">
+      <path d="M152.000 3.000 L3.000 124.658 L152.000 210.683 Z" fill="#09242f" />
+      <path d="M152.000 3.000 L152.000 210.683 L301.000 124.658 Z" fill="#04131d" />
+      <path d="M152.000 3.000 L3.000 124.658 L152.000 210.683 L301.000 124.658 Z" fill="none" stroke="#63f7ff" stroke-width="3" />
+    </g>
+  </svg>
 </svg>
