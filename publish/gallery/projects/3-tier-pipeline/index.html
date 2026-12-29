@@ -1,0 +1,1011 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A reference-based GitHub Actions architecture that centralises task sequencing of reusable deployment stages.">
+      
+      
+      
+        <link rel="canonical" href="https://neuralessence.com/gallery/projects/3-tier-pipeline/">
+      
+      
+        <link rel="prev" href="../..">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../stylesheets/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>3-Tier Workflow for Terraform - NeuralEssence Gallery</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/tron.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#3-tier-workflow-for-terraform" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="https://neuralessence.com/" title="NeuralEssence Gallery" class="md-header__button md-logo" aria-label="NeuralEssence Gallery" data-md-component="logo">
+      
+  <img src="../../stylesheets/header-logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            NeuralEssence Gallery
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              3-Tier Workflow for Terraform
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="cyan"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="cyan"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://neuralessence.com/" title="NeuralEssence Gallery" class="md-nav__button md-logo" aria-label="NeuralEssence Gallery" data-md-component="logo">
+      
+  <img src="../../stylesheets/header-logo.png" alt="logo">
+
+    </a>
+    NeuralEssence Gallery
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gallery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projects
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Projects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3-Tier Workflow for Terraform
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3-Tier Workflow for Terraform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#design-objectives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design objectives
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-three-tier-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The three-tier architecture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#workflow-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workflow execution
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#integrating-the-pattern-into-an-infrastructure-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integrating the pattern into an infrastructure repository
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Integrating the pattern into an infrastructure repository">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tier-1-example-trigger-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 1: Example trigger workflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-2-orchestrating-the-core-stages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 2: Orchestrating the core stages
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-3-core-stage-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 3: Core stage workflows
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#credentials-and-access-boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Credentials and access boundaries
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#operational-trade-offs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operational trade-offs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#download-the-reference-implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Download the reference implementation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#further-reading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Further reading
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#design-objectives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design objectives
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-three-tier-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The three-tier architecture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#workflow-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workflow execution
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#integrating-the-pattern-into-an-infrastructure-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integrating the pattern into an infrastructure repository
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Integrating the pattern into an infrastructure repository">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tier-1-example-trigger-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 1: Example trigger workflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-2-orchestrating-the-core-stages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 2: Orchestrating the core stages
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-3-core-stage-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 3: Core stage workflows
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#credentials-and-access-boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Credentials and access boundaries
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#operational-trade-offs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operational trade-offs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#download-the-reference-implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Download the reference implementation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#further-reading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Further reading
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Gallery
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="./" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Projects
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="3-tier-workflow-for-terraform">3-Tier Workflow for Terraform<a class="headerlink" href="#3-tier-workflow-for-terraform" title="Permanent link">&para;</a></h1>
+<p>A pipeline template is only a starting point. Once it has been copied into dozens of repositories and customised independently, applying a common change becomes a repetitive, error-prone exercise. Over time, those copies become increasingly difficult to maintain as a consistent set.</p>
+<p>The three-tier workflow pattern addresses this by separating the developer-controlled entry point, centrally governed orchestration, and reusable execution stages. Rather than copying the pipeline implementation into each Terraform repository, the repository references a shared workflow.</p>
+<p>This is a generalised architecture for GitHub Actions and Terraform on AWS. The design is applicable to other deployment technologies wherever common delivery standards need to coexist with project-specific requirements.</p>
+<h2 id="design-objectives">Design objectives<a class="headerlink" href="#design-objectives" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Single source of truth:</strong> Maintain the common workflow logic in one controlled location rather than duplicating it across repositories.</li>
+<li><strong>Local flexibility:</strong> Allow each infrastructure repository to expose the triggers and deployment parameters appropriate to its branching and release strategy.</li>
+<li><strong>Consistent delivery:</strong> Run common formatting, validation, security scanning and deployment stages across participating projects.</li>
+<li><strong>Modular execution:</strong> Compose and evolve individual stages independently without duplicating orchestration logic.</li>
+<li><strong>Reduced maintenance:</strong> Roll out shared improvements through a controlled update to the common workflow.</li>
+</ul>
+<h2 id="the-three-tier-architecture">The three-tier architecture<a class="headerlink" href="#the-three-tier-architecture" title="Permanent link">&para;</a></h2>
+<p><img alt="Three-tier architecture: developer-controlled trigger references a centrally governed master workflow, which orchestrates reusable format, lint, validate, scan, plan and apply stages." src="../assets/Three-Tier-Concept.svg" /></p>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Component</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Trigger workflow</td>
+<td>Lives in the infrastructure repository; collects inputs and calls the shared workflow, passing parameters.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Master workflow (orchestrator)</td>
+<td>Lives in a centrally managed repository; determines what runs, when it runs and under what conditions.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core stage workflows</td>
+<td>Implement discrete tasks, such as formatting, validation, scanning, planning and applying changes.</td>
+</tr>
+</tbody>
+</table>
+<p>The trigger defines <em>what</em> values will be used during the pipeline run. The master workflow defines <em>the sequencing and governance of the process</em>. The core stages define <em>how each task is executed</em> — the specific implementation.</p>
+<p>The master and core workflows are referenced using GitHub Actions reusable workflows (<code>workflow_call</code>), not copied into each participating repository. Repository access policies, protected branches and controlled release references help govern changes to the shared implementation.</p>
+<div class="admonition note">
+<p class="admonition-title">Reference-based does not mean immutable</p>
+<p>A protected shared branch or managed release reference enables central updates, but a branch or tag may change. Pinning a specific commit SHA provides reproducibility and requires consumers to update their references deliberately. The appropriate approach depends on the organisation's release and governance requirements.</p>
+</div>
+<h2 id="workflow-execution">Workflow execution<a class="headerlink" href="#workflow-execution" title="Permanent link">&para;</a></h2>
+<p><img alt="Terraform workflow overview showing the trigger, pre-run checks, summary, parallel formatting, linting and validation, security scanning, plan and conditional apply." src="../assets/Terraform-Workflow-Overview.png" /></p>
+<ol>
+<li><strong>Pre-run checks:</strong> Resolve configuration for the selected target environment, including the selected Terraform version for the run.</li>
+<li><strong>Workflow summary:</strong> Record relevant execution parameters for traceability.</li>
+<li><strong>Quality checks:</strong> Run formatting, linting and Terraform validation in parallel; downstream stages depend on their completion.</li>
+<li><strong>Security scanning:</strong> Run infrastructure-as-code analysis (Snyk in this example) and report findings when scanning is enabled. Whether findings block deployment is a policy decision; simply running a scan is not equivalent to enforcing a security gate.</li>
+<li><strong>Terraform plan:</strong> Generate a plan, summarise the proposed creates, updates and deletes, and store the plan as a workflow artifact.</li>
+<li><strong>Terraform apply:</strong> If deployment was requested and the prerequisite stages succeed, retrieve and apply the saved plan. This avoids generating a different plan at the point of execution.</li>
+</ol>
+<p>A plan-only run stops after producing the plan. For an apply run, approval requirements can be enforced through GitHub deployment environments or an explicit approval gate, as appropriate to the target environment.</p>
+<h2 id="integrating-the-pattern-into-an-infrastructure-repository">Integrating the pattern into an infrastructure repository<a class="headerlink" href="#integrating-the-pattern-into-an-infrastructure-repository" title="Permanent link">&para;</a></h2>
+<p>The infrastructure repository contains only the trigger and its application-specific Terraform configuration. The shared repository contains the master workflow and reusable stages.</p>
+<ol>
+<li>Configure the shared workflow repository to allow access from authorised infrastructure repositories.</li>
+<li>Add a trigger workflow under <code>.github/workflows/</code> in each infrastructure repository.</li>
+<li>Configure the required inputs and credentials for the selected environments.</li>
+<li>Run the trigger from the GitHub Actions tab, beginning with a plan-only execution.</li>
+<li>Review the quality checks, scan findings and plan summary before enabling deployment.</li>
+</ol>
+<h3 id="tier-1-example-trigger-workflow">Tier 1: Example trigger workflow<a class="headerlink" href="#tier-1-example-trigger-workflow" title="Permanent link">&para;</a></h3>
+<p>The trigger below is included in the downloadable sample. It references a fictional shared repository; replace the organisation, repository and release reference with your own. The default run is a plan-only demonstration that requires neither cloud credentials nor a Snyk account.</p>
+<div class="highlight"><span class="filename">terraform-trigger.yml</span><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Launch Terraform Workflow</span>
+<span class="nt">on</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">workflow_dispatch</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">inputs</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">environment</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Target environment</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">choice</span>
+<span class="w">        </span><span class="nt">options</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">dev</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">test</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">prod</span><span class="p p-Indicator">]</span>
+<span class="w">        </span><span class="nt">default</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dev</span>
+<span class="w">        </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">      </span><span class="nt">tf_command</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Terraform command</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">choice</span>
+<span class="w">        </span><span class="nt">options</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">plan</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">apply</span><span class="p p-Indicator">]</span>
+<span class="w">        </span><span class="nt">default</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">plan</span>
+<span class="w">        </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">      </span><span class="nt">terraform_version</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Terraform version (same for plan and apply)</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">        </span><span class="nt">default</span><span class="p">:</span><span class="w"> </span><span class="s">'1.11.4'</span>
+<span class="w">        </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">      </span><span class="nt">runner_type</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Linux runner label</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">        </span><span class="nt">default</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ubuntu-latest</span>
+<span class="w">        </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">      </span><span class="nt">aws_region</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AWS region (only used with S3)</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">        </span><span class="nt">default</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">us-east-1</span>
+<span class="w">        </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">      </span><span class="nt">backend_mode</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Local plan demo or configured S3 backend</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">choice</span>
+<span class="w">        </span><span class="nt">options</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">local</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">s3</span><span class="p p-Indicator">]</span>
+<span class="w">        </span><span class="nt">default</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">local</span>
+<span class="w">        </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">      </span><span class="nt">enable_snyk</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Enable Snyk IaC scan (requires SNYK_TOKEN)</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">boolean</span>
+<span class="w">        </span><span class="nt">default</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="nt">permissions</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">contents</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">read</span>
+<span class="w">  </span><span class="nt">id-token</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">write</span>
+<span class="c1"># Avoid overlapping runs against the same environment. Use backend locking as well.</span>
+<span class="nt">concurrency</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">group</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">terraform-${{ inputs.environment }}</span>
+<span class="w">  </span><span class="nt">cancel-in-progress</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="nt">jobs</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">terraform</span><span class="p">:</span>
+<span class="w">    </span><span class="c1"># Replace example-org with your organisation and v1 with your reviewed ref.</span>
+<span class="w">    </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">example-org/terraform-workflows/.github/workflows/terraform-master.yml@v1</span>
+<span class="w">    </span><span class="nt">with</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">runner_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ inputs.runner_type }}</span>
+<span class="w">      </span><span class="nt">terraform_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ inputs.terraform_version }}</span>
+<span class="w">      </span><span class="nt">environment</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ inputs.environment }}</span>
+<span class="w">      </span><span class="nt">aws_region</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ inputs.aws_region }}</span>
+<span class="w">      </span><span class="nt">backend_mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ inputs.backend_mode }}</span>
+<span class="w">      </span><span class="nt">tf_command</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ inputs.tf_command }}</span>
+<span class="w">      </span><span class="nt">enable_snyk</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ inputs.enable_snyk }}</span>
+<span class="w">    </span><span class="nt">secrets</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">CICD_ROLE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ secrets.CICD_ROLE }}</span>
+<span class="w">      </span><span class="nt">SNYK_TOKEN</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ secrets.SNYK_TOKEN }}</span>
+</code></pre></div>
+<p>The <code>uses</code> reference is the key architectural feature: the trigger delegates execution to the shared master workflow rather than embedding its implementation. <code>@v1</code> is an illustrative release reference; a reviewed commit SHA is preferable when immutable execution is required.</p>
+<h3 id="tier-2-orchestrating-the-core-stages">Tier 2: Orchestrating the core stages<a class="headerlink" href="#tier-2-orchestrating-the-core-stages" title="Permanent link">&para;</a></h3>
+<p>The master workflow exposes a typed <code>workflow_call</code> interface and uses the <code>needs</code> dependency graph to determine sequencing. Independent quality checks can run concurrently; a stage that depends on them can proceed only when the appropriate conditions are satisfied.</p>
+<p>For example, assuming the reusable stages reside in the same shared repository:</p>
+<div class="highlight"><span class="filename">terraform-master.yml (job graph excerpt)</span><pre><span></span><code><span class="nt">jobs</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">format-check</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./.github/workflows/terraform-fmt-check.yml</span>
+
+<span class="w">  </span><span class="nt">lint-check</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./.github/workflows/terraform-lint.yml</span>
+
+<span class="w">  </span><span class="nt">validate-check</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./.github/workflows/terraform-validate.yml</span>
+
+<span class="w">  </span><span class="nt">security-scan</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">needs</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">format-check</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">lint-check</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">validate-check</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./.github/workflows/terraform-snyk.yml</span>
+<span class="w">    </span><span class="nt">secrets</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">SNYK_TOKEN</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ secrets.SNYK_TOKEN }}</span>
+</code></pre></div>
+<p>This intentionally abbreviated graph illustrates dependencies, not a complete executable workflow. An implementation also passes each stage's required inputs, declares its secrets, configures permissions, and includes the setup, summary, plan and conditional apply stages.</p>
+<p>Local reusable-workflow references (<code>./.github/workflows/...</code>) resolve from the same commit as the calling master workflow. This keeps related stage implementations aligned with the selected master revision.</p>
+<h3 id="tier-3-core-stage-workflows">Tier 3: Core stage workflows<a class="headerlink" href="#tier-3-core-stage-workflows" title="Permanent link">&para;</a></h3>
+<p>Each stage has a narrowly defined responsibility and exposes only the inputs required to perform it. For example, a format-check stage receives the source configuration and checks formatting; it does not need deployment credentials or knowledge of the full orchestration sequence.</p>
+<p>To introduce a new stage:</p>
+<ol>
+<li>Define its purpose, inputs, outputs and required permissions.</li>
+<li>Implement it as a reusable workflow exposing <code>workflow_call</code>.</li>
+<li>Add a job referencing it from the master workflow.</li>
+<li>Update <code>needs</code> dependencies and conditions for the upstream and downstream stages.</li>
+<li>Validate successful, failed and skipped execution paths before releasing the shared change.</li>
+</ol>
+<p>An approval gate, for instance, would sit between the successful Terraform plan and the apply stage when the deployment policy requires human review. It should not require a separate copy of the entire pipeline.</p>
+<h2 id="credentials-and-access-boundaries">Credentials and access boundaries<a class="headerlink" href="#credentials-and-access-boundaries" title="Permanent link">&para;</a></h2>
+<p>Separating orchestration from execution does not remove the need for authorisation. For a typical AWS implementation, the following are illustrative credential requirements, not a prescription for every organisation.</p>
+<table>
+<thead>
+<tr>
+<th>Credential</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CICD_ROLE</code></td>
+<td>AWS IAM role ARN used with GitHub's OIDC identity to obtain short-lived AWS credentials. The ARN identifies a role; it is not itself an AWS access key.</td>
+</tr>
+<tr>
+<td><code>SNYK_TOKEN</code></td>
+<td>Authorises the infrastructure-as-code security scanner, where Snyk is used.</td>
+</tr>
+<tr>
+<td><code>MODULE_READ_TOKEN</code></td>
+<td>Optional restricted credential for accessing private shared Terraform modules.</td>
+</tr>
+<tr>
+<td><code>REGISTRY_READ_TOKEN</code></td>
+<td>Optional restricted credential for pulling private build images.</td>
+</tr>
+</tbody>
+</table>
+<p>Only <code>CICD_ROLE</code> and <code>SNYK_TOKEN</code> are used by the downloadable sample, and only for the optional AWS and Snyk paths respectively. The other entries illustrate possible extensions.</p>
+<p>Configure secrets and variables in the calling repository, authorised organisation scope or applicable deployment environment, according to their ownership and scope. The shared workflow's availability does not automatically grant access to another repository's secrets. Define the necessary <code>workflow_call</code> secret interfaces and pass only the credentials needed at each tier; nested calls must forward the required secrets at each hop, by name or through permitted inheritance. Environment secrets and approval rules are attached to the executing jobs, not assumed to propagate automatically from the caller.</p>
+<p>Key operational considerations:</p>
+<ul>
+<li>Restrict access to shared workflows, runners, images, backends and Terraform state; validate inputs at the trust boundary rather than treating a caller's request as authorisation.</li>
+<li>Use least-privilege OIDC trust policies and avoid long-lived credentials where supported.</li>
+<li>Protect deployment environments and shared workflow release references; use reviewed updates and pin dependencies where reproducibility is important.</li>
+<li>Store Terraform plan artifacts securely, with appropriate access controls and retention, as they may contain sensitive values.</li>
+<li>Define explicit security-scan failure thresholds and verify that failed checks cannot be bypassed by an unintended dependency or conditional expression.</li>
+</ul>
+<h2 id="operational-trade-offs">Operational trade-offs<a class="headerlink" href="#operational-trade-offs" title="Permanent link">&para;</a></h2>
+<p>The benefit of centralisation is also its principal risk: a change to shared workflow logic may affect many repositories. A controlled release process, compatibility testing, a clear input contract and a rollback strategy are therefore essential. The trigger remains small, but its interface needs to be maintained as carefully as any other shared API.</p>
+<p>This pattern is most valuable where multiple infrastructure repositories require consistent governance and execution while retaining autonomy over when and how they initiate deployments. It avoids the ongoing maintenance burden of independently customised templates without requiring every project to adopt the same branching strategy.</p>
+<h2 id="download-the-reference-implementation">Download the reference implementation<a class="headerlink" href="#download-the-reference-implementation" title="Permanent link">&para;</a></h2>
+<p><a class="md-button md-button--primary" href="../assets/terraform-master-workflow-sample.zip">Download the three-tier Terraform workflow sample (ZIP)</a></p>
+<p>The archive contains two example repository structures ready to configure: a shared master workflow with reusable core stages, and an infrastructure repository with a trigger, a minimal Terraform configuration and environment inputs. Start with the instructions in <code>README.md</code> to run a plan-only demonstration without an AWS or Snyk account. Optional Snyk scanning and an AWS S3-backed deployment are documented separately. No credentials or pre-existing infrastructure are included.</p>
+<div class="admonition warning">
+<p class="admonition-title">Reference proof of concept only</p>
+<p>Provided as-is, without guarantees of suitability, security or fitness for any particular purpose. The example must be reviewed, configured and tested before use in a real environment. In particular, configure deployment approvals, cloud access and state isolation before enabling apply.</p>
+</div>
+<h2 id="further-reading">Further reading<a class="headerlink" href="#further-reading" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows">GitHub Actions: Reusing workflows</a></li>
+<li><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax">GitHub Actions: Workflow syntax</a></li>
+<li><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations">GitHub Actions: Reusing workflow configurations</a></li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.expand", "navigation.path", "navigation.top", "search.highlight", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

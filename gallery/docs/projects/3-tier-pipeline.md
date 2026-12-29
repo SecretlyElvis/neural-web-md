@@ -1,6 +1,6 @@
 ---
 title: 3-Tier Workflow for Terraform
-description: A reference-based GitHub Actions architecture that centralises Terraform orchestration and reusable deployment stages.
+description: A reference-based GitHub Actions architecture that centralises task sequencing of reusable deployment stages.
 ---
 
 # 3-Tier Workflow for Terraform
@@ -25,11 +25,11 @@ This is a generalised architecture for GitHub Actions and Terraform on AWS. The 
 
 | Tier | Component | Responsibility |
 | --- | --- | --- |
-| 1 | Trigger workflow | Lives in the infrastructure repository; collects inputs and calls the shared workflow. |
+| 1 | Trigger workflow | Lives in the infrastructure repository; collects inputs and calls the shared workflow, passing parameters. |
 | 2 | Master workflow (orchestrator) | Lives in a centrally managed repository; determines what runs, when it runs and under what conditions. |
 | 3 | Core stage workflows | Implement discrete tasks, such as formatting, validation, scanning, planning and applying changes. |
 
-The trigger defines *what* the project wants to do. The master workflow defines *how the process is governed*. The core stages define *how each task is executed*.
+The trigger defines *what* values will be used during the pipeline run. The master workflow defines *the sequencing and governance of the process*. The core stages define *how each task is executed* — the specific implementation.
 
 The master and core workflows are referenced using GitHub Actions reusable workflows (`workflow_call`), not copied into each participating repository. Repository access policies, protected branches and controlled release references help govern changes to the shared implementation.
 
@@ -44,7 +44,7 @@ The master and core workflows are referenced using GitHub Actions reusable workf
 1. **Pre-run checks:** Resolve configuration for the selected target environment, including the selected Terraform version for the run.
 2. **Workflow summary:** Record relevant execution parameters for traceability.
 3. **Quality checks:** Run formatting, linting and Terraform validation in parallel; downstream stages depend on their completion.
-4. **Security scanning:** Run infrastructure-as-code analysis (Snyk in this example) and report findings. Whether findings block deployment is a configurable policy decision; simply running a scan is not equivalent to enforcing a security gate.
+4. **Security scanning:** Run infrastructure-as-code analysis (Snyk in this example) and report findings when scanning is enabled. Whether findings block deployment is a policy decision; simply running a scan is not equivalent to enforcing a security gate.
 5. **Terraform plan:** Generate a plan, summarise the proposed creates, updates and deletes, and store the plan as a workflow artifact.
 6. **Terraform apply:** If deployment was requested and the prerequisite stages succeed, retrieve and apply the saved plan. This avoids generating a different plan at the point of execution.
 
@@ -62,7 +62,7 @@ The infrastructure repository contains only the trigger and its application-spec
 
 ### Tier 1: Example trigger workflow
 
-The trigger below is included in the downloadable sample. It references a fictional shared repository; replace the organisation, repository and release reference with your own. The default run is a plan-only demonstration that requires no cloud credentials.
+The trigger below is included in the downloadable sample. It references a fictional shared repository; replace the organisation, repository and release reference with your own. The default run is a plan-only demonstration that requires neither cloud credentials nor a Snyk account.
 
 ```yaml title="terraform-trigger.yml"
 name: Launch Terraform Workflow
@@ -185,6 +185,8 @@ Separating orchestration from execution does not remove the need for authorisati
 | `MODULE_READ_TOKEN` | Optional restricted credential for accessing private shared Terraform modules. |
 | `REGISTRY_READ_TOKEN` | Optional restricted credential for pulling private build images. |
 
+Only `CICD_ROLE` and `SNYK_TOKEN` are used by the downloadable sample, and only for the optional AWS and Snyk paths respectively. The other entries illustrate possible extensions.
+
 Configure secrets and variables in the calling repository, authorised organisation scope or applicable deployment environment, according to their ownership and scope. The shared workflow's availability does not automatically grant access to another repository's secrets. Define the necessary `workflow_call` secret interfaces and pass only the credentials needed at each tier; nested calls must forward the required secrets at each hop, by name or through permitted inheritance. Environment secrets and approval rules are attached to the executing jobs, not assumed to propagate automatically from the caller.
 
 Key operational considerations:
@@ -207,7 +209,7 @@ This pattern is most valuable where multiple infrastructure repositories require
 
 The archive contains two example repository structures ready to configure: a shared master workflow with reusable core stages, and an infrastructure repository with a trigger, a minimal Terraform configuration and environment inputs. Start with the instructions in `README.md` to run a plan-only demonstration without an AWS or Snyk account. Optional Snyk scanning and an AWS S3-backed deployment are documented separately. No credentials or pre-existing infrastructure are included.
 
-!!! warning "Educational sample"
+!!! warning "Reference proof of concept only"
 
     Provided as-is, without guarantees of suitability, security or fitness for any particular purpose. The example must be reviewed, configured and tested before use in a real environment. In particular, configure deployment approvals, cloud access and state isolation before enabling apply.
 

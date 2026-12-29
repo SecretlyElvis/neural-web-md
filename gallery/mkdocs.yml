@@ -8,8 +8,8 @@ site_dir: ../publish/gallery
 theme:
   name: material
   language: en
-  logo: stylesheets/chinese-symbol.png
-  favicon: stylesheets/chinese-symbol.png
+  logo: stylesheets/header-logo.png
+  favicon: stylesheets/favicon.ico
   font: false
   palette:
     - scheme: slate
@@ -37,7 +37,15 @@ theme:
 nav:
   - Gallery: index.md
   - Projects:
-      - projects/index.md
+      - projects/3-tier-pipeline.md
+
+# Available in local preview, but excluded from the published build until ready.
+draft_docs: |
+  projects/constellation.md
+  projects/data-driven-config.md
+  projects/multi-layer-security.md
+  projects/session-data-structure.md
+  projects/single-run-cicd.md
 
 markdown_extensions:
   - admonition
@@ -61,7 +69,7 @@ extra_css:
   - stylesheets/tron.css
 
 extra:
-  homepage_url: /
+  homepage: https://neuralessence.com/
   generator: false
 
 plugins:
