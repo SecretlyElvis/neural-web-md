@@ -2,11 +2,12 @@ site_name: NeuralEssence Gallery
 site_description: Technical projects, architecture notes and practical solutions from NeuralEssence.
 site_url: https://neuralessence.com/gallery/
 use_directory_urls: true
-docs_dir: docs
-site_dir: ../publish/gallery
+docs_dir: gallery/docs
+site_dir: publish/gallery
 
 theme:
   name: material
+  variant: classic
   language: en
   logo: stylesheets/header-logo.png
   favicon: stylesheets/favicon.ico

@@ -1,3 +1,9 @@
+### Zensical vs MKDocs Project Setup  (02-Jan-2027)
+
+https://zensical.org/docs/setup/basics/?utm_source=chatgpt.com#site_name-zensicaltoml
+
+### Previous Content (30-Dec-2026)
+
 Yes. The key Obsidian settings are:
 
 1. Open `gallery/docs/` as the Obsidian vault.

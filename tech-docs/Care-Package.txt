@@ -1,3 +1,10 @@
+#### Zensical Commands 
+
+From 'neural_web_md':
+
+zensical serve
+zensical build --strict
+
 ####  MKDocs Commands 
 
 For the workflow:
