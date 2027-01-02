@@ -1,3 +1,28 @@
+####  MKDocs Commands 
+
+For the workflow:
+
+```bash
+cd gallery
+mkdocs serve
+
+-or-
+
+zensical serve
+```
+
+Then, when ready to publish:
+
+```bash
+mkdocs build --clean
+
+-or-
+
+zensical build
+```
+
+#### SFTP Commands
+
 Hosting Default URL:
 10e0609.wcomhost.com
 206.188.192.202
@@ -5,6 +30,8 @@ FTP:
 
 On Ubuntu:
 sftp neural_ftp@206.188.192.202
+
+NOTE: also configured in MacZilla on Pro M5
 
 U: neural_ftp
 
